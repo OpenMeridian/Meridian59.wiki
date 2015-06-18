@@ -1,126 +1,71 @@
-# Build Instructions
+Build Instructions
+--------------
+These [instructions](http://wiki.openmeridian.org/index.php/Detailed_Build_Instructions)
+can also be found on our [wiki](http://wiki.openmeridian.org/index.php/Main_Page).
 
-###  Getting the source
+0. Install [Microsoft Visual Studio 2013](http://www.visualstudio.com/en-us/products/visual-studio-express-vs.aspx)
+or greater.
+0. Download the source code, either with a git client or with the
+"Download ZIP" option from your chosen repository.
 
-So first things first, lets get a copy of the source.  You can download it from:
-https://github.com/Meridian59/Meridian59/zipball/master
+### Visual Studio GUI build
+0. If you prefer the Visual Studio graphical interface, open
+Meridian59.sln from the root folder of the codebase. Click on the
+BUILD menu and select Build Solution (or press CTRL+SHIFT+B) to build.
 
-Now that you've got it, extract it somewhere.
+### Makefile build
+0. Locate your Visual Studio install folder, usually something like
+`"C:\Program Files (x86)\Microsoft Visual Studio 12.0"`.
+Navigate to the Common folder, and then the Tools folder. Example:
+`"C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools"`.
+0. Create a shortcut (by right-clicking on vsvars32.bat and selecting
+Create shortcut) called "Meridian Development Shell" on your desktop
+or in your start menu with the following property:
+Target: `%windir%\system32\cmd.exe /k "C:\Program Files (x86)\Microsoft
+Visual Studio 12.0\Common7\Tools\vsvars32.bat"`
+0. OPTIONAL: set the "Start In" property of your shortcut to the folder
+that contains the meridian source code for ease of use.
+0. Open the Meridian Development Shell and navigate to the folder
+containing the source code, then enter `nmake debug=1` to compile.
 
-> _You can also use a git client, but unless you're planning on trying to push something to the branch, this is enough to get started._
+Getting Started: Server
+--------------
+0. After compilation completes, browse to the `.\run\server folder`,
+and double click `blakserv.exe` to start the server.
+0. Go to the `Administration` tab on the server's interface and enter
+the command: `create account admin username password` (with your
+desired username and password). You will see a message saying `Created
+ACCOUNT 4` or similar.
+0. Then create a character slot on that account with `create admin 4`,
+using whichever number the previous line returned instead of 4.
+0. You'll now be able to log in with this account name and password.
+Be sure to "save game" from the server interface to save this new
+account.
 
-You'll want to create the folders you need for the destination files to drop into.
+Getting Started: Client
+--------------
+You will need to obtain the client graphics before you can run the
+client locally. To do this, [download the patcher](http://openmeridian.org/patcher)
+and use that program to download a copy of the 103 or 112 client.
+When this is installed, building the client (via makefile or VS
+solution) will automatically copy the needed resources to the
+appropriate directory. If for some reason this isn't done, copy
+the files manually from the 103/112 client's resource directory to
+your repo's .\run\localclient\resource directory. Running postbuild.bat
+from the root directory of the repo will also perform the copy function.
 
-### The Build Environment
 
-Once you've got the source, you'll want to get a copy of Visual Studio:
+0. After compilation completes, the client is located at
+`.\run\localclient`.
+0. You can point your local client at your local server by running the
+client `meridian.exe` with command line flags, like this:
+`meridian.exe /U:username /W:password /H:localhost /P:5959`.
+0. Building the client will generate a shortcut to `meridian.exe`,
+with these flags, however if this shortcut isn't present in your
+client directory, you can create it by making the shortcut,
+right-clicking it and selecting Properties, and adding
+`/H:localhost /P:5959` after the existing link in the `Target:` box.
 
-Visual Studio 2008 Express Edition:
-http://www.microsoft.com/en-us/download/details.aspx?id=6506
-
-Visual Studio 2012 Express Edition:
-http://www.microsoft.com/visualstudio/eng/downloads
-(Go down to Visual Studio Express 2012 for Windows Desktop, click the Plus and click "Install now")
-
-Download now produces an ISO of the install CD which isn't bad either.  Eventually you will be prompted to register, you'll need to do this to keep the software working past the 29 day eval.  It's free, you just have to sign in a windows live account.
-
-(Additional Resource: http://social.msdn.microsoft.com/Forums/da-dk/Vsexpressinstall/threads) 
-
-#### DirectX SDK ####
-
-In order to compile the client, you'll need the Directx 8 SDK (the dx81sdk_full will work) and you'll want to include the SDK in the path.   Someone on StackOverflow was nice enough to host it: 
-
-http://stackoverflow.com/questions/5192384/looking-for-the-old-directx-8-1-sdk
-
-Extract it somewhere easily accessible (c:\dx8sdk for the example), and update the common makefile in the root of your build directory to include the libraries and headers for directx:
-
-<pre>
-# c:\m59src\common.mak:
-
-LIB = $(LIB);$(BLAKLIBDIR);$(TOPDIR)\miles\lib;C:\dx8sdk\DXF\DXSDK\lib
-INCLUDE = $(INCLUDE);$(BLAKINCLUDEDIR);$(TOPDIR)\miles\include;C:\dx8sdk\DXF\DXSDK\include
-</pre>
-
-### Environment Shell
-
-Once you've installed I recommend creating a build environment batch file.
-
-If you installed visual studio in c:\VS2012\
-
-You'll want to create a shortcut that has the target of *CMD /k "c:\VS2012\Common7\Tools\vsvars32.bat"*
-And you can set it to start in the directory you extracted meridian in (eg: *c:\m59src\*)
-
-I named mine VS2012 CMD (Meridian)
-
-What this does is make sure you have all the path and environment variables you need to successfully build a project.
-
-To test this, open up the command shell you just created and execute:
-
-<pre>nmake Bsprocket</pre>
-
-You should get output something like:
-
-<pre>c:\m59src>nmake Bsprocket
-
-Microsoft (R) Program Maintenance Utility Version 11.00.50727.1
-Copyright (C) Microsoft Corporation.  All rights reserved.
-
-Making in .\sprocket
-sprocket.c
-   Creating library debug\sprocket.lib and object debug\sprocket.exp
-        1 file(s) copied.
-</pre>
-
-Hurray!  We built our first target.
-
-Now that you've completed one target, we want to actually get blackserv running.
-
-You should be able to type "nmake" at the top level to build all of the components.
-
-Once you've built those components, you should be able to copy the dlls from the c:\m59src\run\localclient\ directory into the c:\m59src\run\server directory.  (You will probably need to, though loadkod seems to handle sprocket.dll for you.)
-
-After that, you should now be able to start blakserv.exe.
-
-### Post Build steps
-
-Once you've built the client and the server (using *nmake RELEASE=1*), you still need to make sure your client has all it needs to allow it to load all the relevant resources and maps.
-
-The server (by default) references the room files in resource\room\\*.roo and the bof/rsc files created by the Bkod target.  Blakserv is going to treat those files as the correct versions.  Your client should have a resource file that is a merged master of all the resources you built in the Bkod target.  
-
-To make that, you'll need to use the rscmerge command, which is documented in the provided manual.  The below would work, if the localclient already had all the resources it needs.  But since it doesn't we'll have to prepare it.
-<pre>c:\m59src\bin\rscmerge.exe -o c:\m59src\run\localclient\resource\rsc0000.rsb c:\m59src\run\server\rsc\*.rsc</pre>
-
-So I prepared a directory by pulling the bgf, wav,xmi,msi, and bsf files (and the lonely Heidelb1.ttf) with all the relevant resources, so it's a one click process post build to have an updated test client.  We can fix some of this in the make process, but the resource files themselves still need to exist somewhere, so you can put them wherever you like.  So long as it's the resource folder that has the newly generated rsc0000.rsb and proper roo files.
-
-Example post build script:
-<pre>
-@echo off
-echo Post-Build started.
-echo Clearing client RSC files... 
-del .\run\localclient\resource\*.rsc 
-echo Copying RSC files.... 
-for /R .\kod\ %%f in (*.rsc) do copy "%%f" .\run\server\rsc\ 
-echo Building RSB file.... 
-.\bin\rscmerge.exe -o .\run\localclient\resource\rsc0000.rsb .\run\server\rsc\*.rsc 
-if "%errorlevel%"=="0" echo RSB Success! 
-echo Copying Room files to client folder.
-copy /y .\resource\rooms\*.roo .\run\localclient\resource\
-echo Copying .dll files to client folder.
-copy /y .\module\chess\release\chess.dll .\run\localclient\resource\
-copy /y .\module\mailnews\release\mailnews.dll .\run\localclient\resource\
-copy /y .\module\merintr\release\merintr.dll .\run\localclient\resource\
-copy /y .\module\char\release\char.dll .\run\localclient\resource\
-copy /y .\module\intro\release\intro.dll .\run\localclient\resource\
-copy /y .\module\dm\release\dm.dll .\run\localclient\resource\
-copy /y .\module\admin\release\admin.dll .\run\localclient\resource\
-echo Copying Official Graphics to client folder...
-copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.bgf" .\run\localclient\resource\
-copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.wav" .\run\localclient\resource\
-copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.xmi" .\run\localclient\resource\
-copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.mp3" .\run\localclient\resource\
-copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.bsf" .\run\localclient\resource\
-copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.mid" .\run\localclient\resource\
-echo Post-Build Finished.
-</pre>
-
-That will create the directory in the localclient path, and drop the rsb file that makes reference to the kod files you just built.  It will also put the room roo files into the same path, so you can actually load rooms.   The dlls relevant to the client are also copied so you can test admin/dm/and regular user functions.  If you have installed the 101/102 client from http://www.meridian59.com, it will also copy the graphics, and sounds to the test client resource path.
+Note that any time you recompile KOD code, changes need to be loaded
+into your local blakserv server by clicking the 'reload system' arrow
+icon, next to the 'save game' disk icon.
