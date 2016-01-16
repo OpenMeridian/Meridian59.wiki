@@ -68,8 +68,8 @@ characters is acceptable if necessary for ease of reading but 90+ is not.
 
 Good:
 ```
-Send(what,@OverlyLongMessageNameRequiringTwoLines,#parm1=iVarOne,
-      #parm2=iVarTwo);
+Send(what,@OverlyLongMessageNameRequiringTwoLines,
+      #parm1=iVarOne,#parm2=iVarTwo);
 ```
 Bad:
 ```
@@ -102,20 +102,23 @@ are required in for loop declarations.
 
 Good:
 ```
-if (condition1
-   AND (condition2
-      OR condition3)
-   AND NOT condition4)
-{
-   // Code
-}
+   if (IsClass(oFinalTarget,&Battler)
+      AND stroke_obj <> $
+      AND (IsClass(stroke_obj,&Stroke)
+         OR (IsClass(stroke_obj,&Spell)
+            AND Send(stroke_obj,@GetNumSpellTargets) = 1)))
+   {
+      // Code
+   }
 ```
 Bad:
 ```
-if (condition1 AND (condition2 OR condition3) AND NOT condition4)
-{
-   // Code
-}
+   if (IsClass(oFinalTarget,&Battler) AND stroke_obj <> $
+      AND (IsClass(stroke_obj,&Stroke) OR (IsClass(stroke_obj,&Spell)
+      AND Send(stroke_obj,@GetNumSpellTargets) = 1)))
+   {
+      // Code
+   }
 ```
 
 #### Variables
