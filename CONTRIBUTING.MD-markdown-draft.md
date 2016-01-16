@@ -132,8 +132,8 @@ follow this convention after the identifying letters (piPropertyName).
 0. Avoid overly long message and parameter names that force calls to span
 multiple lines.
 0. All constants should be uppercase, and use underscores to separate words.
-0. Constants should be used instead of magic numbers in code. If a constant is
-used in more than one file, or will be in the future, it should be defined
+0. Constants should be used instead of hardcoded numbers in code. If a constant
+is used in more than one file, or will be in the future, it should be defined
 in the constants file, blakston.khd.
 0. All language-translated resources should go in a separate file, with the
 .lkod extension. Resources in the .lkod file must have an English translation
