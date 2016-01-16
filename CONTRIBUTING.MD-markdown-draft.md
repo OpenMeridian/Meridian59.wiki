@@ -41,7 +41,7 @@ PRs that frequently ignore these rules won't be considered.
 
 ## Kod Coding Standards
 
-### Spacing and Line Endings
+#### Spacing and Line Endings
 
 0. All indentations should be 3 spaces, no tabs. Line endings are Unix-style (LF).
 0. Multi-line statements should indent once for "if" statements and equations,
@@ -65,7 +65,7 @@ Send(what,@OverlyLongMessageNameRequiringTwoLines,#parm1=iVarOne,
                                                   #parm2=iVarTwo);
 ```
 
-### Comments
+#### Comments
 
 0. All code that is not self-explanatory should come with comments describing
 briefly the purpose of the code.
@@ -75,7 +75,7 @@ comment in the header describing the purpose of the message.
 to be parsed correctly by code-document generators such as doxygen.
 0. Use C-style /* */ comments for multi-line comments.
 
-### Keywords and Braces
+#### Keywords and Braces
 
 0. All keywords (if, else, while, return etc.) should be in lower case.
 0. All C calls (Send, Nth, First, Bound etc.) should start with an upper-case
@@ -106,7 +106,7 @@ if (condition 1 AND (condition2 OR condition3) AND NOT condition4)
 }
 ```
 
-### Variables
+#### Variables
 
 0. Names on all variables and messages should be short and descriptive. "i"
 and other single character variable names can be used as foreach loop iterators,
@@ -127,7 +127,7 @@ in the constants file, blakston.khd.
 .lkod extension. Resources in the .lkod file must have an English translation
 defined in the .kod file.
 
-### General Coding
+#### General Coding
 
 0. Message return types should be consistent, i.e. only TRUE or FALSE, or
 an object/list or $. Messages return $ by default if no return value is
