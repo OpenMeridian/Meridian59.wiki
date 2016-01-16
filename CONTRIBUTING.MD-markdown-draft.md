@@ -68,13 +68,14 @@ characters is acceptable if necessary for ease of reading but 90+ is not.
 
 Good:
 ```
-Send(what,@OverlyLongMessageNameRequiringTwoLines,
-      #parm1=iVarOne,#parm2=iVarTwo);
+Send(self,@SendAttackOutOfRangeMessage,#what=oFinalTarget,
+      #use_weapon=use_weapon,#stroke_obj=stroke_obj);
 ```
 Bad:
 ```
-Send(what,@OverlyLongMessageNameRequiringTwoLines,#parm1=iVarOne,
-                                                  #parm2=iVarTwo);
+Send(self,@SendAttackOutOfRangeMessage,#what=oFinalTarget,
+                                       #use_weapon=use_weapon,
+                                       #stroke_obj=stroke_obj);
 ```
 
 #### Comments
