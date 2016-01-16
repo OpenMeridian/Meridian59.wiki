@@ -13,11 +13,13 @@ Pull Requests should be directed to the develop branch only, except where
 the PR contains a bug fix required immediately on 103 in which case the
 PR should be directed to the master branch.
 
-### Pull Request Content
+#### Pull Request Content
 PRs should, where possible, address a single issue or modify a single area
 or system to expedite the code review and testing process. Exceptions can
-be made but if the contents can be reasonably split into multiple PRs and
-the resulting PRs would be easier to review and test, it should be done.
+be made (especially for bug fixes or small inconsequential changes) but if
+the contents can be reasonably split into multiple PRs and the resulting
+PRs would be easier to review and test, it should be done. If the PR does
+combine several small issues, they should be put in separate commits.
 
 PRs should contain a short description (bullet points are fine) detailing
 the purpose of the PR and any changes made. These descriptions will be
@@ -39,15 +41,25 @@ their repository and branches stay up-to-date with the current code.
 Due to the time required to review and test large numbers of submissions,
 PRs that frequently ignore these rules won't be considered.
 
+## C/C++ Coding Standards
+
+0. All indentations should be 3 spaces, no tabs. Line endings are Unix-style (LF).
+0. Try to keep code width under 80 characters if possible.
+0. Opening braces on if/while/for statements should be placed on the next line
+on their own, as should closing braces.
+0. Don't use typedefed names for variables.
+0. Add comment headers for non-obvious functions, and comment any non-obvious
+code statements.
+
 ## Kod Coding Standards
 
-#### Spacing and Line Endings
+### Spacing and Line Endings
 
 0. All indentations should be 3 spaces, no tabs. Line endings are Unix-style (LF).
 0. Multi-line statements should indent once for "if" statements and equations,
 and twice (6 spaces only) for C calls.
-0. Multi-line equations should be broken
-up at operators, with the operator placed on the next line.
+0. Multi-line equations should be broken up at operators, with the operator
+placed on the next line.
 0. Blank lines should be used to break up blocks of code at logical points,
 e.g. after an if statement, and before a control flow change (i.e. break,
 continue, return, propagate).
@@ -65,7 +77,7 @@ Send(what,@OverlyLongMessageNameRequiringTwoLines,#parm1=iVarOne,
                                                   #parm2=iVarTwo);
 ```
 
-#### Comments
+### Comments
 
 0. All code that is not self-explanatory should come with comments describing
 briefly the purpose of the code.
@@ -75,7 +87,7 @@ comment in the header describing the purpose of the message.
 to be parsed correctly by code-document generators such as doxygen.
 0. Use C-style /* */ comments for multi-line comments.
 
-#### Keywords and Braces
+### Keywords and Braces
 
 0. All keywords (if, else, while, return etc.) should be in lower case.
 0. All C calls (Send, Nth, First, Bound etc.) should start with an upper-case
@@ -106,7 +118,7 @@ if (condition 1 AND (condition2 OR condition3) AND NOT condition4)
 }
 ```
 
-#### Variables
+### Variables
 
 0. Names on all variables and messages should be short and descriptive. "i"
 and other single character variable names can be used as foreach loop iterators,
@@ -127,7 +139,7 @@ in the constants file, blakston.khd.
 .lkod extension. Resources in the .lkod file must have an English translation
 defined in the .kod file.
 
-#### General Coding
+### General Coding
 
 0. Message return types should be consistent, i.e. only TRUE or FALSE, or
 an object/list or $. Messages return $ by default if no return value is
