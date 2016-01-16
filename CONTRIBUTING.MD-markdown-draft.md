@@ -112,7 +112,7 @@ if (condition1
 ```
 Bad:
 ```
-if (condition 1 AND (condition2 OR condition3) AND NOT condition4)
+if (condition1 AND (condition2 OR condition3) AND NOT condition4)
 {
    // Code
 }
