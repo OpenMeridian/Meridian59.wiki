@@ -81,8 +81,8 @@ Send(what,@OverlyLongMessageNameRequiringTwoLines,#parm1=iVarOne,
 
 0. All code that is not self-explanatory should come with comments describing
 briefly the purpose of the code.
-0. All messages without an obvious name or purpose should contain a string
-comment in the header describing the purpose of the message.
+0. All messages should contain a string comment in the header describing the
+purpose of the message.
 0. Use C++-style // comments instead of kod-style % comments, to allow the code
 to be parsed correctly by code-document generators such as doxygen.
 0. Use C-style /* */ comments for multi-line comments.
