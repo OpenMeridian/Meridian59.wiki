@@ -86,7 +86,7 @@ briefly the purpose of the code.
 purpose of the message.
 0. Use C++-style // comments instead of kod-style % comments, to allow the code
 to be parsed correctly by code-document generators such as doxygen.
-0. Use C-style /* */ comments for multi-line comments.
+0. Use C-style /* */ comments for multi-line comments (can be nested in kod).
 
 ### Keywords and Braces
 
@@ -128,6 +128,15 @@ Good:
       // Code
    }
 ```
+
+Acceptable:
+```
+if (what = $ OR who = $)
+{
+   // Code
+}
+```
+
 Bad:
 ```
    if (IsClass(oFinalTarget,&Battler) AND stroke_obj <> $
