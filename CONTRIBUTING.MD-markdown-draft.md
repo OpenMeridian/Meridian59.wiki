@@ -56,7 +56,7 @@ code statements.
 #### Spacing and Line Endings
 
 0. All indentations should be 3 spaces, no tabs. Line endings are Unix-style (LF).
-0. Multi-line statements should indent once for "if" statements and equations,
+0. Multi-line statements should indent once for `if` statements and equations,
 and twice (6 spaces only) for C calls.
 0. Multi-line equations should be broken up at operators, with the operator
 placed on the next line.
@@ -96,7 +96,10 @@ letter, and use camelcase (e.g. CreateTimer) where applicable.
 0. Opening braces on messages and if/while/for/foreach statements should be
 placed on the next line on their own, as should closing braces.
 0. Only use one statement per line, and break up multiple AND/OR expressions
-in `if` statements logically.
+in `if` statements logically. If an `if` or `while` statement has only two
+small expressions, they can be placed on the same line.
+0. `else` and `else if` should be placed on their own line, with the brace also
+on its own line. Braces are mandatory in all cases.
 0. Boolean operators should all be uppercase, as should mathematical MOD.
 0. Parentheses () are optional on if/while statements, but are preferred. They
 are required in for loop declarations.
@@ -111,6 +114,19 @@ Good:
    {
       // Code
    }
+
+   if (condition1)
+   {
+      // Code
+   }
+   else if (condition2)
+   {
+      // Code
+   }
+   else
+   {
+      // Code
+   }
 ```
 Bad:
 ```
@@ -118,6 +134,14 @@ Bad:
       AND (IsClass(stroke_obj,&Stroke) OR (IsClass(stroke_obj,&Spell)
       AND Send(stroke_obj,@GetNumSpellTargets) = 1)))
    {
+      // Code
+   }
+
+   if (condition1) {
+      // Code
+   } else if (condition2) {
+      // Code
+   } else {
       // Code
    }
 ```
