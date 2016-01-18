@@ -10,8 +10,8 @@ or the IRC channel (irc.esper.net, channel #Meridian59).
 ## Pull Requests
 
 Pull Requests should be directed to the develop branch only, except where
-the PR contains a bug fix required immediately on 103 in which case the
-PR should be directed to the master branch.
+the PR contains a bug fix required immediately on production servers in 
+which case the PR should be directed to the master branch.
 
 #### Pull Request Content
 PRs should, where possible, address a single issue or modify a single area
@@ -32,6 +32,8 @@ Commit messages should be short and meaningful and ideally contain a
 Small commits containing a typo fix should be combined into larger commits
 in a multi-commit PR. All commits need to follow the coding guidelines
 where applicable, and not contain any errors or unnecessary added files.
+
+TODO: Need to account for how to submit large changes that affect multiple systems (such as an expansion, or an XP system overhuaul for gaining HPs)
 
 Contributors should test and verify their submissions are complete and
 working before opening a PR, unless the purpose of the PR is to obtain
@@ -188,8 +190,8 @@ kod interpretation occurs in a single thread and relying heavily on either
 of these can negatively affect the server and at best will limit the number
 of player the server can handle or future additions we can make.
 0. Most objects have properties used as bitflags which can be used for
-storing boolean values relating to that object. Use these instead of creating
-single-purpose properties for new boolean values.
+storing boolean values relating to that object. Use of these bitflags is preferred 
+over creation of single-purpose boolan integer properties.
 0. Avoid making multiple message calls to obtain the same value - if the
 result of a call will be used frequently and the result does not change,
 consider saving the value into a local or property if possible.
